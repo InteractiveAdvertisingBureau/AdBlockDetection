@@ -132,3 +132,34 @@ Submit a pull request
 - The script will not work locally. The page should get served from the server via http
 - Currently the “baits” or “honey pods” used in the Javascript are hardcoded @ #218. If you want to update the file with new baits update the line #218
 - Use the sample file test.html find in the repository. Host the file on HTTP server eg. apache server and request the file in browser via http with adblocker on/off.
+
+
+## GA4 Integration Example
+
+Since Universal Analytics has been sunset by Google, modern implementations can use GA4 event tracking.
+
+Example:
+
+```javascript
+window.adblockDetector.init({
+    found: function () {
+        if (typeof gtag === 'function') {
+            gtag('event', 'adblock_detected', {
+                adblock_status: 'detected'
+            });
+        }
+    },
+
+    notFound: function () {
+        if (typeof gtag === 'function') {
+            gtag('event', 'adblock_not_detected', {
+                adblock_status: 'not_detected'
+            });
+        }
+    }
+});
+```
+
+## Google Tag Manager (GTM)
+
+This library can also be integrated with Google Tag Manager using `dataLayer.push()` events.
